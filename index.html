@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ko Gyi Soe Mobile - Mobile Phone Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Myanmar', 'Pyidaungsu', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #f57224;
+            --secondary: #212121;
+            --accent: #00bcd4;
+            --light: #f5f5f5;
+            --dark: #121212;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --white: #ffffff;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --platinum: #e5e4e2;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* RGB Logo Animation */
+        @keyframes rgbGlow {
+            0% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+            16% { color: #ff8000; text-shadow: 0 0 10px #ff8000; }
+            33% { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
+            50% { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+            66% { color: #0080ff; text-shadow: 0 0 10px #0080ff; }
+            83% { color: #8000ff; text-shadow: 0 0 10px #8000ff; }
+            100% { color: #ff0080; text-shadow: 0 0 10px #ff0080; }
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            animation: rgbGlow 1.5s infinite;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            animation: rgbGlow 1.5s infinite;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-action {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: var(--white);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background: var(--white);
+            padding: 0.8rem 1rem;
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 10px 15px;
+            background: transparent;
+            font-size: 0.9rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .search-button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 110px;
+            padding-bottom: 70px;
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            margin: 0 1rem 1rem;
+            border-radius: 8px;
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--white);
+            border-radius: 0 0 8px 8px;
+        }
+
+        .banner-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .banner-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Categories Grid */
+        .categories-section {
+            padding: 1rem;
+            background: var(--white);
+            margin: 0 1rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .category-item {
+            text-align: center;
+            text-decoration: none;
+            color: var(--secondary);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .category-name {
+            font-size: 0.75rem;
+        }
+
+        /* Flash Sale */
+        .flash-sale {
+            padding: 1rem;
+            background: var(--white);
+            margin: 0 1rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .sale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .sale-timer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--danger);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .timer-digits {
+            font-weight: bold;
+            background: var(--white);
+            color: var(--danger);
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin: 0 2px;
+        }
+
+        .products-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .products-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-card {
+            min-width: 140px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--light-gray);
+        }
+
+        .product-image {
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+            background: var(--light);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: var(--danger);
+            color: var(--white);
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .product-content {
+            padding: 8px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .product-original-price {
+            font-size: 0.7rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            height: 32px;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .rating-stars {
+            color: var(--warning);
+        }
+
+        /* Recommended Products */
+        .recommended-products {
+            padding: 1rem;
+            background: var(--white);
+            margin: 0 1rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .product-card-large {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--light-gray);
+        }
+
+        .product-image-large {
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+            background: var(--light);
+        }
+
+        .product-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-content-large {
+            padding: 10px;
+        }
+
+        .product-price-large {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .product-name-large {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-seller {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .seller-badge {
+            background: var(--success);
+            color: var(--white);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.6rem;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.7rem;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 10px;
+            right: 60px;
+            z-index: 1001;
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background: var(--white);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: var(--light);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .auth-form {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .auth-button {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .quick-login {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .quick-login button {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 1rem;
+            background: var(--light);
+            min-height: calc(100vh - 110px);
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .admin-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .admin-btn.secondary {
+            background: var(--accent);
+        }
+
+        .admin-btn.danger {
+            background: var(--danger);
+        }
+
+        .admin-tabs {
+            display: flex;
+            background: var(--white);
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .admin-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .admin-tab.active {
+            border-bottom: 3px solid var(--primary);
+            font-weight: 500;
+        }
+
+        .admin-content {
+            background: var(--white);
+            border-radius: 0 0 8px 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+        }
+
+        .products-management, .users-management, .membership-info {
+            display: none;
+        }
+
+        .products-management.active, .users-management.active, .membership-info.active {
+            display: block;
+        }
+
+        .products-table, .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .products-table th,
+        .products-table td,
+        .users-table th,
+        .users-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .products-table th,
+        .users-table th {
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        .product-image-small {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn {
+            padding: 5px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .btn-edit {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-upgrade {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .product-form {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .product-form.active {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .image-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 1px solid var(--light-gray);
+        }
+
+        /* Membership Badges */
+        .member-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .member-badge.member {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .member-badge.gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .member-badge.silver {
+            background: var(--silver);
+            color: var(--dark);
+        }
+
+        .member-badge.platinum {
+            background: var(--platinum);
+            color: var(--dark);
+        }
+
+        /* Popup Ads */
+        .popup-ad {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 2001;
+        }
+
+        .popup-ad.active {
+            display: block;
+        }
+
+        .popup-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .popup-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Language Content */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-mobile-alt"></i>
+                <h1>Ko Gyi Soe Mobile</h1>
+            </div>
+            <div class="header-actions">
+                <button class="header-action" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="header-action">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search for mobiles, tablets, and more...">
+            <button class="search-button">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn">
+            <i class="fas fa-globe"></i>
+            <span>EN</span>
+        </button>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab">Login</button>
+                <button class="auth-tab" id="registerTab">Register</button>
+            </div>
+            <div class="auth-form">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="auth-button">Login</button>
+                    <div class="quick-login">
+                        <button type="button" id="adminQuickLogin">Admin Quick Login</button>
+                    </div>
+                </form>
+                <form id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number</label>
+                        <input type="tel" id="registerPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="auth-button">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Ad -->
+    <div class="popup-ad" id="goldMemberAd">
+        <div class="popup-header">
+            <h3>Congratulations!</h3>
+            <button class="popup-close" id="closeAd">&times;</button>
+        </div>
+        <div class="popup-content">
+            <p>You've become a Gold Member! 🎉</p>
+            <p>As a Gold Member, you've received a FREE 10,000 Kyat Mobile Topup Card!</p>
+            <p>Thank you for your purchase from Ko Gyi Soe Mobile.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Banner Slider -->
+        <div class="banner-slider">
+            <div class="banner-slide active" style="background: linear-gradient(135deg, var(--primary), #d45a00);">
+                <div class="banner-content">
+                    <div class="banner-title">New iPhone 16 Launch</div>
+                    <div class="banner-subtitle">Get the latest Apple flagship at best price</div>
+                </div>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(135deg, var(--accent), #008ba3);">
+                <div class="banner-content">
+                    <div class="banner-title">Samsung Galaxy S24</div>
+                    <div class="banner-subtitle">AI-powered smartphone experience</div>
+                </div>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(135deg, var(--success), #388e3c);">
+                <div class="banner-content">
+                    <div class="banner-title">Flash Sale</div>
+                    <div class="banner-subtitle">Up to 50% off on selected items</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <div class="section-title">
+                <span class="lang-content active" data-lang="en">Categories</span>
+                <span class="lang-content" data-lang="my">အမျိုးအစားများ</span>
+                <span class="lang-content" data-lang="zh">分类</span>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <div class="categories-grid">
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <div class="category-name">Apple</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="category-name">Samsung</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile"></i>
+                    </div>
+                    <div class="category-name">Xiaomi</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="category-name">Oppo</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-android"></i>
+                    </div>
+                    <div class="category-name">Vivo</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <div class="category-name">Tablets</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="category-name">Accessories</div>
+                </a>
+                <a href="#" class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="category-name">Repair</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Flash Sale -->
+        <div class="flash-sale">
+            <div class="sale-header">
+                <div class="section-title">
+                    <span class="lang-content active" data-lang="en">Flash Sale</span>
+                    <span class="lang-content" data-lang="my">အထူးလျှော့စျေး</span>
+                    <span class="lang-content" data-lang="zh">限时抢购</span>
+                </div>
+                <div class="sale-timer">
+                    <span>Ends in</span>
+                    <span class="timer-digits">02</span>:
+                    <span class="timer-digits">15</span>:
+                    <span class="timer-digits">43</span>
+                </div>
+            </div>
+            <div class="products-scroll" id="flashSaleProducts">
+                <!-- Flash sale products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Recommended Products -->
+        <div class="recommended-products">
+            <div class="section-title">
+                <span class="lang-content active" data-lang="en">Recommended For You</span>
+                <span class="lang-content" data-lang="my">သင့်အတွက်အကြံပြုထားသော</span>
+                <span class="lang-content" data-lang="zh">为您推荐</span>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <div class="products-grid" id="recommendedProducts">
+                <!-- Recommended products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2 class="admin-title">Admin Dashboard</h2>
+                <div class="admin-actions">
+                    <button class="admin-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="products-management">Products</button>
+                <button class="admin-tab" data-tab="users-management">Users</button>
+                <button class="admin-tab" data-tab="membership-info">Membership</button>
+            </div>
+
+            <div class="admin-content">
+                <!-- Products Management -->
+                <div class="products-management active" id="products-management">
+                    <div class="admin-actions">
+                        <button class="admin-btn" id="addProductBtn">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                        <button class="admin-btn secondary" id="refreshProductsBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <h3 class="section-title">Products List</h3>
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Brand</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+
+                    <div class="product-form" id="productForm">
+                        <h3 class="section-title" id="productFormTitle">Add New Product</h3>
+                        <form id="productFormElement">
+                            <input type="hidden" id="productId">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productName">Product Name</label>
+                                    <input type="text" id="productName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productBrand">Brand</label>
+                                    <select id="productBrand" class="form-control" required>
+                                        <option value="">Select Brand</option>
+                                        <option value="Apple">Apple</option>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="Xiaomi">Xiaomi</option>
+                                        <option value="Oppo">Oppo</option>
+                                        <option value="Vivo">Vivo</option>
+                                        <option value="Sony">Sony</option>
+                                        <option value="OnePlus">OnePlus</option>
+                                        <option value="Realme">Realme</option>
+                                        <option value="Huawei">Huawei</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productPrice">Price (Kyat)</label>
+                                    <input type="number" id="productPrice" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productOriginalPrice">Original Price (Kyat)</label>
+                                    <input type="number" id="productOriginalPrice" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productStatus">Condition</label>
+                                    <select id="productStatus" class="form-control" required>
+                                        <option value="new">New</option>
+                                        <option value="second">Second Hand</option>
+                                        <option value="refurbished">Refurbished</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productCategory">Category</label>
+                                    <select id="productCategory" class="form-control" required>
+                                        <option value="smartphone">Smartphone</option>
+                                        <option value="tablet">Tablet</option>
+                                        <option value="accessory">Accessory</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="productSpecs">Specifications</label>
+                                <textarea id="productSpecs" class="form-control" rows="3" placeholder="Display, Storage, Camera, etc."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="productDescription">Description</label>
+                                <textarea id="productDescription" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="productImage">Product Image</label>
+                                <input type="file" id="productImage" class="form-control" accept="image/*">
+                                <div class="image-preview" id="imagePreview"></div>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="admin-btn" id="saveProductBtn">Save Product</button>
+                                <button type="button" class="admin-btn secondary" id="cancelProductBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Users Management -->
+                <div class="users-management" id="users-management">
+                    <h3 class="section-title">Users List</h3>
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Username</th>
+                                <th>Member Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Membership Info -->
+                <div class="membership-info" id="membership-info">
+                    <h3 class="section-title">Membership Information</h3>
+                    <div class="form-group">
+                        <h4>Member Levels:</h4>
+                        <ul>
+                            <li><strong>Member:</strong> Regular customer</li>
+                            <li><strong>Gold:</strong> Purchase any phone from our store</li>
+                            <li><strong>Silver:</strong> Purchase 3 or more phones</li>
+                            <li><strong>Platinum:</strong> Purchase Apple phones worth 2,000,000 Kyat or more</li>
+                        </ul>
+                    </div>
+                    <div class="form-group">
+                        <h4>Platinum Member Benefits:</h4>
+                        <p>Platinum members can exchange their old Apple devices for the latest models at special upgrade prices. For Apple devices worth over 2,000,000 Kyat, you can trade in your current device and get the latest model at our special member upgrade price.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-th-large nav-icon"></i>
+            <span>Categories</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shopping-cart nav-icon"></i>
+            <span>Cart</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-heart nav-icon"></i>
+            <span>Wishlist</span>
+        </a>
+        <a href="#" class="nav-item" id="accountNavItem">
+            <i class="fas fa-user nav-icon"></i>
+            <span>Account</span>
+        </a>
+    </nav>
+
+    <script>
+        // Sample initial products data
+        const initialProducts = [
+            {
+                id: 1,
+                name: "iPhone 16 Pro Max 1TB",
+                brand: "Apple",
+                price: "2500000",
+                originalPrice: "2800000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.9-inch Super Retina XDR, 1TB Storage, 48MP Camera, A18 Pro Chip",
+                description: "Apple's latest flagship phone with Titanium design and Advanced camera system",
+                image: "https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1212&q=80",
+                rating: 4.8,
+                reviews: 124
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S24 Ultra",
+                brand: "Samsung",
+                price: "2200000",
+                originalPrice: "2400000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.8-inch Dynamic AMOLED, 512GB Storage, 200MP Camera, Snapdragon 8 Gen 3",
+                description: "Samsung's premium flagship with S Pen and advanced AI features",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                rating: 4.7,
+                reviews: 89
+            },
+            {
+                id: 3,
+                name: "Xiaomi 14 Pro",
+                brand: "Xiaomi",
+                price: "1500000",
+                originalPrice: "1700000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.73-inch LTPO AMOLED, 512GB Storage, 50MP Leica Camera, Snapdragon 8 Gen 3",
+                description: "Leica engineered camera system with HyperOS",
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80",
+                rating: 4.5,
+                reviews: 67
+            },
+            {
+                id: 4,
+                name: "iPhone 14 Pro Max",
+                brand: "Apple",
+                price: "1200000",
+                originalPrice: "1500000",
+                status: "second",
+                category: "smartphone",
+                specs: "6.7-inch Super Retina XDR, 128GB Storage, 48MP Camera, A16 Bionic",
+                description: "Dynamic Island, Always-On display, and Emergency SOS via satellite",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                rating: 4.6,
+                reviews: 203
+            },
+            {
+                id: 5,
+                name: "Samsung Galaxy Z Fold5",
+                brand: "Samsung",
+                price: "2800000",
+                originalPrice: "3200000",
+                status: "new",
+                category: "smartphone",
+                specs: "7.6-inch Foldable Dynamic AMOLED, 1TB Storage, 50MP Camera, Snapdragon 8 Gen 2",
+                description: "Foldable smartphone with improved hinge and durability",
+                image: "https://images.unsplash.com/photo-1685540196056-b8bf43d44f29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                rating: 4.4,
+                reviews: 56
+            },
+            {
+                id: 6,
+                name: "Oppo Find X6 Pro",
+                brand: "Oppo",
+                price: "1300000",
+                originalPrice: "1500000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.82-inch LTPO AMOLED, 512GB Storage, 50MP Hasselblad Camera, Snapdragon 8 Gen 2",
+                description: "Professional camera system with Hasselblad partnership",
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1229&q=80",
+                rating: 4.3,
+                reviews: 42
+            },
+            {
+                id: 7,
+                name: "Vivo X90 Pro",
+                brand: "Vivo",
+                price: "1400000",
+                originalPrice: "1600000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.78-inch AMOLED, 256GB Storage, 50MP Zeiss Camera, Dimensity 9200",
+                description: "Zeiss co-engineered imaging system with V2 imaging chip",
+                image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                rating: 4.2,
+                reviews: 38
+            },
+            {
+                id: 8,
+                name: "Sony Xperia 1 V",
+                brand: "Sony",
+                price: "1800000",
+                originalPrice: "2000000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.5-inch 4K HDR OLED, 256GB Storage, 48MP Exmor T Camera, Snapdragon 8 Gen 2",
+                description: "Professional photography and videography features",
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                rating: 4.4,
+                reviews: 29
+            },
+            {
+                id: 9,
+                name: "OnePlus 12",
+                brand: "OnePlus",
+                price: "1600000",
+                originalPrice: "1800000",
+                status: "new",
+                category: "smartphone",
+                specs: "6.82-inch LTPO AMOLED, 512GB Storage, 50MP Hasselblad Camera, Snapdragon 8 Gen 3",
+                description: "Hasselblad camera for mobile with 100W fast charging",
+                image: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                rating: 4.5,
+                reviews: 51
+            }
+        ];
+
+        // Sample initial users data
+        const initialUsers = [
+            {
+                id: 1,
+                name: "John Doe",
+                phone: "09123456789",
+                username: "johndoe",
+                password: "password123",
+                memberLevel: "member"
+            },
+            {
+                id: 2,
+                name: "Jane Smith",
+                phone: "09234567890",
+                username: "janesmith",
+                password: "password123",
+                memberLevel: "gold"
+            },
+            {
+                id: 3,
+                name: "Admin User",
+                phone: "09345678901",
+                username: "admin",
+                password: "admin",
+                memberLevel: "platinum"
+            }
+        ];
+
+        // Initialize products and users in localStorage if not exists
+        if (!localStorage.getItem('products')) {
+            localStorage.setItem('products', JSON.stringify(initialProducts));
+        }
+        
+        if (!localStorage.getItem('users')) {
+            localStorage.setItem('users', JSON.stringify(initialUsers));
+        }
+        
+        // Initialize current user
+        if (!localStorage.getItem('currentUser')) {
+            localStorage.setItem('currentUser', JSON.stringify(null));
+        }
+
+        // Banner Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Language Switcher
+        const langBtn = document.querySelector('.lang-btn');
+        const langContents = document.querySelectorAll('.lang-content');
+        let currentLang = 'en';
+        
+        langBtn.addEventListener('click', function() {
+            if (currentLang === 'en') {
+                currentLang = 'my';
+                langBtn.querySelector('span').textContent = 'MY';
+            } else if (currentLang === 'my') {
+                currentLang = 'zh';
+                langBtn.querySelector('span').textContent = 'ZH';
+            } else {
+                currentLang = 'en';
+                langBtn.querySelector('span').textContent = 'EN';
+            }
+            
+            // Update language content
+            langContents.forEach(content => {
+                if (content.getAttribute('data-lang') === currentLang) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        });
+
+        // Auth Modal Functionality
+        const authModal = document.getElementById('authModal');
+        const userBtn = document.getElementById('userBtn');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const adminQuickLogin = document.getElementById('adminQuickLogin');
+        const accountNavItem = document.getElementById('accountNavItem');
+
+        // Open auth modal
+        userBtn.addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                // User is logged in, show account info or logout
+                if (currentUser.username === 'admin') {
+                    // Show admin panel
+                    document.getElementById('adminPanel').classList.add('active');
+                } else {
+                    // Show user account info
+                    alert(`Welcome ${currentUser.name}! Member Level: ${currentUser.memberLevel}`);
+                }
+            } else {
+                // Show login modal
+                authModal.classList.add('active');
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            }
+        });
+
+        // Switch between login and register tabs
+        loginTab.addEventListener('click', function() {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        registerTab.addEventListener('click', function() {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        });
+
+        // Admin quick login
+        adminQuickLogin.addEventListener('click', function() {
+            document.getElementById('loginUsername').value = 'admin';
+            document.getElementById('loginPassword').value = 'admin';
+        });
+
+        // Login form handler
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                authModal.classList.remove('active');
+                
+                if (username === 'admin') {
+                    // Show admin panel
+                    document.getElementById('adminPanel').classList.add('active');
+                } else {
+                    // Show user welcome message
+                    alert(`Welcome back ${user.name}!`);
+                }
+            } else {
+                alert('Invalid username or password');
+            }
+        });
+
+        // Register form handler
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const phone = document.getElementById('registerPhone').value;
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Check if username already exists
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists. Please choose a different username.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: name,
+                phone: phone,
+                username: username,
+                password: password,
+                memberLevel: 'member'
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            authModal.classList.remove('active');
+            alert('Registration successful! Welcome to Ko Gyi Soe Mobile.');
+            
+            // Show gold member ad if user purchased a phone (simulated)
+            setTimeout(() => {
+                document.getElementById('goldMemberAd').classList.add('active');
+            }, 2000);
+        });
+
+        // Close popup ad
+        document.getElementById('closeAd').addEventListener('click', function() {
+            document.getElementById('goldMemberAd').classList.remove('active');
+        });
+
+        // Account nav item click handler
+        accountNavItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                if (currentUser.username === 'admin') {
+                    document.getElementById('adminPanel').classList.add('active');
+                } else {
+                    alert(`Account: ${currentUser.name}\nPhone: ${currentUser.phone}\nMember Level: ${currentUser.memberLevel}`);
+                }
+            } else {
+                authModal.classList.add('active');
+            }
+        });
+
+        // Load products for flash sale
+        function loadFlashSaleProducts() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const flashSaleContainer = document.getElementById('flashSaleProducts');
+            flashSaleContainer.innerHTML = '';
+            
+            // Get first 6 products for flash sale
+            const flashSaleProducts = products.slice(0, 6);
+            
+            flashSaleProducts.forEach(product => {
+                const discount = product.originalPrice ? 
+                    Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${discount > 0 ? `<div class="product-badge">-${discount}%</div>` : ''}
+                    </div>
+                    <div class="product-content">
+                        <div class="product-price">${formatPrice(product.price)} Ks</div>
+                        ${product.originalPrice ? `<div class="product-original-price">${formatPrice(product.originalPrice)} Ks</div>` : ''}
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">
+                            <span class="rating-stars">
+                                ${getStarRating(product.rating)}
+                            </span>
+                            <span>(${product.reviews})</span>
+                        </div>
+                    </div>
+                `;
+                flashSaleContainer.appendChild(productCard);
+            });
+        }
+
+        // Load recommended products
+        function loadRecommendedProducts() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const recommendedContainer = document.getElementById('recommendedProducts');
+            recommendedContainer.innerHTML = '';
+            
+            // Get all products for recommended section
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card-large';
+                productCard.innerHTML = `
+                    <div class="product-image-large">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-content-large">
+                        <div class="product-price-large">${formatPrice(product.price)} Ks</div>
+                        <div class="product-name-large">${product.name}</div>
+                        <div class="product-seller">
+                            <span>${product.brand}</span>
+                            <span class="seller-badge">${product.status === 'new' ? 'New' : 'Used'}</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="rating-stars">
+                                ${getStarRating(product.rating)}
+                            </span>
+                            <span>(${product.reviews})</span>
+                        </div>
+                    </div>
+                `;
+                recommendedContainer.appendChild(productCard);
+            });
+        }
+
+        // Format price with commas
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // Get star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Admin Panel Functionality
+        const adminPanel = document.getElementById('adminPanel');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const refreshProductsBtn = document.getElementById('refreshProductsBtn');
+        const productForm = document.getElementById('productForm');
+        const productFormElement = document.getElementById('productFormElement');
+        const cancelProductBtn = document.getElementById('cancelProductBtn');
+        const productsTableBody = document.getElementById('productsTableBody');
+        const usersTableBody = document.getElementById('usersTableBody');
+        const adminTabs = document.querySelectorAll('.admin-tab');
+
+        // Admin tabs functionality
+        adminTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Update active tab
+                adminTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding content
+                document.querySelectorAll('.admin-content > div').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Logout handler
+        logoutBtn.addEventListener('click', function() {
+            localStorage.setItem('currentUser', JSON.stringify(null));
+            adminPanel.classList.remove('active');
+            alert('Logged out successfully');
+        });
+
+        // Add product button handler
+        addProductBtn.addEventListener('click', function() {
+            document.getElementById('productFormTitle').textContent = 'Add New Product';
+            productForm.classList.add('active');
+            productFormElement.reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('imagePreview').innerHTML = '';
+        });
+
+        // Cancel product form handler
+        cancelProductBtn.addEventListener('click', function() {
+            productForm.classList.remove('active');
+        });
+
+        // Refresh products handler
+        refreshProductsBtn.addEventListener('click', function() {
+            loadProductsTable();
+            loadUsersTable();
+            loadFlashSaleProducts();
+            loadRecommendedProducts();
+        });
+
+        // Image preview handler
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Product form submit handler
+        productFormElement.addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveProduct();
+        });
+
+        // Load products table
+        function loadProductsTable() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            productsTableBody.innerHTML = '';
+            
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="${product.image}" class="product-image-small" alt="${product.name}"></td>
+                    <td>${product.name}</td>
+                    <td>${product.brand}</td>
+                    <td>${formatPrice(product.price)} Ks</td>
+                    <td>${product.status}</td>
+                    <td class="action-buttons">
+                        <button class="btn btn-edit" data-id="${product.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-delete" data-id="${product.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                productsTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    editProduct(productId);
+                });
+            });
+            
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    deleteProduct(productId);
+                });
+            });
+        }
+
+        // Load users table
+        function loadUsersTable() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            usersTableBody.innerHTML = '';
+            
+            users.forEach(user => {
+                if (user.username !== 'admin') { // Don't show admin in users list
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.name}</td>
+                        <td>${user.phone}</td>
+                        <td>${user.username}</td>
+                        <td><span class="member-badge ${user.memberLevel}">${user.memberLevel}</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-upgrade" data-id="${user.id}">
+                                <i class="fas fa-level-up-alt"></i> Upgrade
+                            </button>
+                        </td>
+                    `;
+                    usersTableBody.appendChild(row);
+                }
+            });
+            
+            // Add event listeners to upgrade buttons
+            document.querySelectorAll('.btn-upgrade').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = this.getAttribute('data-id');
+                    upgradeUser(userId);
+                });
+            });
+        }
+
+        // Save product
+        function saveProduct() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const productId = document.getElementById('productId').value;
+            const productName = document.getElementById('productName').value;
+            const productBrand = document.getElementById('productBrand').value;
+            const productPrice = document.getElementById('productPrice').value;
+            const productOriginalPrice = document.getElementById('productOriginalPrice').value;
+            const productStatus = document.getElementById('productStatus').value;
+            const productCategory = document.getElementById('productCategory').value;
+            const productSpecs = document.getElementById('productSpecs').value;
+            const productDescription = document.getElementById('productDescription').value;
+            
+            // Handle image (in a real app, this would be uploaded to a server)
+            const productImageInput = document.getElementById('productImage');
+            let productImage = 'https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1212&q=80'; // Default image
+            
+            if (productImageInput.files.length > 0) {
+                const file = productImageInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    productImage = e.target.result;
+                    completeSave();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                completeSave();
+            }
+            
+            function completeSave() {
+                if (productId) {
+                    // Update existing product
+                    const index = products.findIndex(p => p.id == productId);
+                    if (index !== -1) {
+                        products[index] = {
+                            ...products[index],
+                            name: productName,
+                            brand: productBrand,
+                            price: productPrice,
+                            originalPrice: productOriginalPrice,
+                            status: productStatus,
+                            category: productCategory,
+                            specs: productSpecs,
+                            description: productDescription,
+                            image: productImage
+                        };
+                    }
+                } else {
+                    // Add new product
+                    const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                    products.push({
+                        id: newId,
+                        name: productName,
+                        brand: productBrand,
+                        price: productPrice,
+                        originalPrice: productOriginalPrice,
+                        status: productStatus,
+                        category: productCategory,
+                        specs: productSpecs,
+                        description: productDescription,
+                        image: productImage,
+                        rating: 4.5,
+                        reviews: 0
+                    });
+                }
+                
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProductsTable();
+                loadFlashSaleProducts();
+                loadRecommendedProducts();
+                productForm.classList.remove('active');
+                alert('Product saved successfully!');
+            }
+        }
+
+        // Edit product
+        function editProduct(id) {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const product = products.find(p => p.id == id);
+            
+            if (product) {
+                document.getElementById('productFormTitle').textContent = 'Edit Product';
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productBrand').value = product.brand;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productOriginalPrice').value = product.originalPrice || '';
+                document.getElementById('productStatus').value = product.status;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productSpecs').value = product.specs || '';
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('imagePreview').innerHTML = `<img src="${product.image}" alt="Preview">`;
+                productForm.classList.add('active');
+            }
+        }
+
+        // Delete product
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                const products = JSON.parse(localStorage.getItem('products')) || [];
+                const filteredProducts = products.filter(p => p.id != id);
+                localStorage.setItem('products', JSON.stringify(filteredProducts));
+                loadProductsTable();
+                loadFlashSaleProducts();
+                loadRecommendedProducts();
+                alert('Product deleted successfully!');
+            }
+        }
+
+        // Upgrade user membership
+        function upgradeUser(id) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.id == id);
+            
+            if (user) {
+                let newLevel = 'member';
+                
+                if (user.memberLevel === 'member') {
+                    newLevel = 'gold';
+                } else if (user.memberLevel === 'gold') {
+                    newLevel = 'silver';
+                } else if (user.memberLevel === 'silver') {
+                    newLevel = 'platinum';
+                }
+                
+                user.memberLevel = newLevel;
+                localStorage.setItem('users', JSON.stringify(users));
+                loadUsersTable();
+                alert(`User ${user.name} upgraded to ${newLevel} member!`);
+            }
+        }
+
+        // Initial load
+        loadFlashSaleProducts();
+        loadRecommendedProducts();
+        
+        // Check if admin is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser && currentUser.username === 'admin') {
+            loadProductsTable();
+            loadUsersTable();
+        }
+    </script>
+</body>
+</html>
